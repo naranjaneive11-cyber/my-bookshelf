@@ -1,0 +1,11 @@
+# Notion APIキーなど秘密情報を含むファイルは絶対にGitへ含めない
+.env
+.env.*
+!.env.example
+
+# 一時的なNotion生エクスポートCSV
+Book Reading List *.csv
+
+# OS・エディタ一時ファイル
+.DS_Store
+Thumbs.db
