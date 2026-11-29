@@ -2,8 +2,17 @@
 <html lang="ja" data-theme="dark">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>MY ARCHIVE — 読んだ本・積読の書棚</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>MY ARCHIVE — マイ書棚</title>
+  <meta name="description" content="読んだ本と積読を美しく管理するパーソナル書棚アプリ。表紙撮影によるAI自動登録・Notion同期対応。">
+  <meta name="theme-color" content="#0c0e12" id="themeColorMeta">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="マイ書棚">
+  <meta name="mobile-web-app-capable" content="yes">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;700&family=Shippori+Mincho:wght@500;600;700&display=swap" rel="stylesheet">
@@ -1711,6 +1720,103 @@
       .list-genre, .list-desc, .list-head .col-genre, .list-head .col-desc { display: none; }
     }
 
+    /* ========= スマホアプリ用ボトムナビゲーション ========= */
+    body { -webkit-tap-highlight-color: transparent; }
+
+    .topbar { padding-top: env(safe-area-inset-top, 0px); }
+
+    .bottom-nav {
+      display: none;
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 60;
+      background: color-mix(in srgb, var(--bg-elevated) 90%, transparent);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-top: 1px solid var(--border-strong);
+      padding: 6px 10px calc(8px + env(safe-area-inset-bottom, 0px));
+      grid-template-columns: repeat(5, 1fr);
+      align-items: center;
+    }
+
+    .bnav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 10px;
+      font-weight: 500;
+      padding: 4px 0;
+      cursor: pointer;
+      transition: color 0.18s;
+    }
+
+    .bnav-item svg {
+      width: 20px;
+      height: 20px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .bnav-item.active { color: var(--accent); font-weight: 700; }
+
+    .bnav-fab {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      border: none;
+      background: linear-gradient(135deg, #e5c482 0%, var(--accent) 100%);
+      color: #14120e;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: -18px auto 0;
+      box-shadow: 0 8px 22px rgba(212, 175, 106, 0.42);
+      cursor: pointer;
+      transition: transform 0.18s;
+    }
+
+    .bnav-fab:active { transform: scale(0.93); }
+    .bnav-fab svg { width: 22px; height: 22px; stroke: currentColor; fill: none; stroke-width: 2.3; }
+
+    .install-steps {
+      display: grid;
+      gap: 12px;
+      margin-top: 16px;
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .install-step {
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: color-mix(in srgb, var(--bg) 58%, transparent);
+    }
+
+    .install-step strong {
+      display: block;
+      color: var(--accent);
+      font-size: 12.5px;
+      margin-bottom: 4px;
+    }
+
+    @media (max-width: 768px) {
+      body { padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
+      .bottom-nav { display: grid; }
+      #openAddBtn, #randomBookBtn { display: none; }
+      .toast { bottom: calc(84px + env(safe-area-inset-bottom, 0px)); right: 16px; left: 16px; text-align: center; }
+    }
+
     @media (max-width: 680px) {
       .container { padding: 0 16px; }
       .brand-ja { display: none; }
@@ -1738,6 +1844,10 @@
         <button type="button" class="btn-add-main" id="openAddBtn">
           <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
           <span>本を登録</span>
+        </button>
+        <button type="button" class="icon-btn" id="installAppBtn" title="ホーム画面・PCにアプリとして追加">
+          <svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+          <span>アプリ化</span>
         </button>
         <button type="button" class="icon-btn" id="randomBookBtn" title="表示中からランダムに1冊表示">
           <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.2" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.2" fill="currentColor"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg>
@@ -2058,6 +2168,62 @@
       </div>
     </div>
   </div>
+
+  <!-- アプリ化（インストール）案内モーダル -->
+  <div class="modal-backdrop" id="installModal" role="dialog" aria-modal="true" aria-labelledby="installModalTitle">
+    <div class="data-modal-box">
+      <button type="button" class="modal-close" id="installCloseBtn" aria-label="閉じる">×</button>
+      <div style="display:flex;align-items:center;gap:14px;margin-bottom:8px;">
+        <img src="./icons/icon-192.png" alt="マイ書棚アイコン" style="width:52px;height:52px;border-radius:12px;border:1px solid var(--border-strong);">
+        <div>
+          <h2 class="form-title" id="installModalTitle" style="margin-bottom:2px;font-size:19px;">マイ書棚をアプリとして使う</h2>
+          <p style="font-size:12px;color:var(--text-muted);">ホーム画面・デスクトップから全画面＆オフラインで起動できます</p>
+        </div>
+      </div>
+
+      <div id="directInstallWrap" style="display:none;margin-top:16px;">
+        <button type="button" class="btn-gold" id="triggerInstallBtn" style="width:100%;justify-content:center;padding:12px;">この端末にアプリをインストールする</button>
+      </div>
+
+      <div class="install-steps">
+        <div class="install-step">
+          <strong>iPhone / iPad（Safari）</strong>
+          画面下の共有ボタン（四角に上矢印）をタップ ＞ <strong>「ホーム画面に追加」</strong> ＞ 右上の「追加」を押すと、アプリアイコンがホーム画面に並びます。
+        </div>
+        <div class="install-step">
+          <strong>Android（Chrome）</strong>
+          右上のメニュー「︙」をタップ ＞ <strong>「アプリをインストール」</strong>（または「ホーム画面に追加」）を選択してください。
+        </div>
+        <div class="install-step">
+          <strong>Windows / Mac（Chrome・Edge）</strong>
+          アドレスバー右端にあるインストールアイコン（PCに下矢印）をクリックすると、独立したデスクトップアプリとして起動できます。
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- スマホ用ボトムナビゲーション -->
+  <nav class="bottom-nav" aria-label="アプリナビゲーション">
+    <button type="button" class="bnav-item active" data-bnav="all">
+      <svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+      <span>書棚</span>
+    </button>
+    <button type="button" class="bnav-item" data-bnav="tsundoku">
+      <svg viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+      <span>積読</span>
+    </button>
+    <button type="button" class="bnav-fab" id="bnavAddBtn" aria-label="本を登録">
+      <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+    </button>
+    <button type="button" class="bnav-item" data-bnav="stats">
+      <svg viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+      <span>分析</span>
+    </button>
+    <button type="button" class="bnav-item" data-bnav="data">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      <span>管理</span>
+    </button>
+  </nav>
 
   <div class="toast" id="toast"></div>
 
@@ -3581,11 +3747,87 @@
       showToast("初期の62冊データに戻しました");
     });
 
+    // ========= PWAインストール＆スマホボトムナビゲーション =========
+    const installModal = document.getElementById("installModal");
+    const installAppBtn = document.getElementById("installAppBtn");
+    const directInstallWrap = document.getElementById("directInstallWrap");
+    const triggerInstallBtn = document.getElementById("triggerInstallBtn");
+    let deferredInstallPrompt = null;
+
+    const isStandalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+    if (isStandalone && installAppBtn) {
+      installAppBtn.style.display = "none";
+    }
+
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      if (directInstallWrap) directInstallWrap.style.display = "block";
+    });
+
+    window.addEventListener("appinstalled", () => {
+      deferredInstallPrompt = null;
+      if (installAppBtn) installAppBtn.style.display = "none";
+      installModal.classList.remove("open");
+      showToast("マイ書棚アプリをインストールしました！");
+    });
+
+    installAppBtn.addEventListener("click", () => {
+      installModal.classList.add("open");
+    });
+
+    document.getElementById("installCloseBtn").addEventListener("click", () => installModal.classList.remove("open"));
+    installModal.addEventListener("click", (e) => { if (e.target.id === "installModal") installModal.classList.remove("open"); });
+
+    triggerInstallBtn.addEventListener("click", async () => {
+      if (!deferredInstallPrompt) return;
+      deferredInstallPrompt.prompt();
+      const result = await deferredInstallPrompt.userChoice;
+      if (result.outcome === "accepted") {
+        deferredInstallPrompt = null;
+        installModal.classList.remove("open");
+      }
+    });
+
+    // スマホボトムナビゲーション
+    function setBottomNavActive(key) {
+      document.querySelectorAll(".bnav-item").forEach(b => b.classList.toggle("active", b.dataset.bnav === key));
+    }
+
+    document.querySelectorAll(".bnav-item").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const key = btn.dataset.bnav;
+        if (key === "all") {
+          state.status = "ALL";
+          setBottomNavActive("all");
+          renderAll();
+          document.getElementById("booksContainer").scrollIntoView({ behavior: "smooth", block: "start" });
+        } else if (key === "tsundoku") {
+          state.status = "tsundoku";
+          state.month = "ALL";
+          setBottomNavActive("tsundoku");
+          renderAll();
+          document.getElementById("booksContainer").scrollIntoView({ behavior: "smooth", block: "start" });
+        } else if (key === "stats") {
+          setBottomNavActive("stats");
+          document.querySelector(".insights-row")?.scrollIntoView({ behavior: "smooth", block: "start" });
+        } else if (key === "data") {
+          dataModal.classList.add("open");
+        }
+      });
+    });
+
+    document.getElementById("bnavAddBtn").addEventListener("click", () => {
+      const defaultSt = state.status === "read" ? "read" : state.status === "reading" ? "reading" : "tsundoku";
+      openFormModal(null, defaultSt);
+    });
+
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
         closeDetailModal();
         closeFormModal();
         dataModal.classList.remove("open");
+        installModal.classList.remove("open");
       }
     });
 
@@ -3595,6 +3837,13 @@
       clearTimeout(resizeTimer);
       resizeTimer = setTimeout(renderBooks, 150);
     });
+
+    // Service Worker登録（HTTP/HTTPS環境でオフライン動作＆アプリインストールを有効化）
+    if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
+    }
 
     // 初期化
     initFormSelects();
