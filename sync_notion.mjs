@@ -236,7 +236,7 @@ const KNOWN_ISBNS = {
   [normalizeTitleKey("invertⅡ 覗き窓の死角")]: ["9784065405178", "9784065286388"],
   [normalizeTitleKey("invert 城塚翡翠倒叙集")]: ["9784065337899", "9784065237328"],
   [normalizeTitleKey("はちみつ荘のとろけるレシピ")]: ["9784041171363"],
-  [normalizeTitleKey("上京物語")]: ["9784799315217", "9784887596900"],
+  [normalizeTitleKey("上京物語")]: ["9784887596900", "9784799326039"],
   [normalizeTitleKey("走れ、無印の馬")]: ["9784309032702"],
   [normalizeTitleKey("三日月の武者 山中鹿介伝")]: ["9784065436820", "9784065450239"],
   [normalizeTitleKey("medium 霊媒探偵城塚翡翠")]: ["9784065249710", "9784065170946"],
