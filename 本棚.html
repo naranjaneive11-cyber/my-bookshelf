@@ -955,93 +955,388 @@
       margin-top: 2px;
     }
 
-    /* ========= ビュー2: モダン背表紙シェルフ ========= */
-    .modern-shelf {
-      background: var(--shelf-bg);
+    /* ========= ビュー2: プレミアム背表紙シェルフ ========= */
+    .shelf-spotlight {
+      display: grid;
+      grid-template-columns: 62px 1fr auto;
+      align-items: center;
+      gap: 16px;
+      padding: 14px 18px;
+      margin-bottom: 16px;
+      border-radius: 14px;
+      background: var(--bg-surface);
       border: 1px solid var(--border-strong);
-      border-radius: 18px;
-      padding: 22px 22px 26px;
+      backdrop-filter: blur(12px);
+      min-height: 112px;
       box-shadow: var(--shadow-card);
+      transition: border-color 0.25s ease;
     }
 
-    .shelf-tier { margin-bottom: 24px; }
+    .shelf-spotlight.active {
+      border-color: color-mix(in srgb, var(--accent) 55%, var(--border-strong));
+    }
+
+    .spotlight-thumb {
+      width: 62px;
+      height: 88px;
+      border-radius: 4px 6px 6px 4px;
+      overflow: hidden;
+      background: color-mix(in srgb, var(--bg) 70%, transparent);
+      border: 1px solid var(--border-strong);
+      box-shadow: 4px 8px 16px rgba(0, 0, 0, 0.38);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      font-size: 11px;
+      flex-shrink: 0;
+    }
+
+    .spotlight-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .spotlight-body { min-width: 0; }
+
+    .spotlight-kicker {
+      font-size: 10.5px;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+      margin-bottom: 3px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .spotlight-title {
+      font-family: 'Shippori Mincho', serif;
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .spotlight-meta {
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    .spotlight-desc {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 4px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .spotlight-action {
+      flex-shrink: 0;
+    }
+
+    .modern-shelf {
+      background:
+        linear-gradient(90deg, rgba(0,0,0,0.42) 0%, transparent 18px, transparent calc(100% - 18px), rgba(0,0,0,0.42) 100%),
+        var(--shelf-bg);
+      border: 2px solid color-mix(in srgb, var(--accent) 20%, var(--border-strong));
+      border-radius: 20px;
+      padding: 20px 22px 26px;
+      box-shadow:
+        inset 0 0 0 1px rgba(255, 232, 195, 0.06),
+        inset 0 14px 36px rgba(0, 0, 0, 0.35),
+        0 20px 50px rgba(0, 0, 0, 0.42);
+      position: relative;
+    }
+
+    .shelf-tier {
+      margin-bottom: 26px;
+      position: relative;
+    }
+
     .shelf-tier:last-child { margin-bottom: 0; }
 
     .shelf-alcove {
       position: relative;
       display: flex;
       align-items: flex-end;
-      gap: 6px;
-      padding: 28px 20px 0;
-      min-height: 250px;
+      gap: 4px;
+      padding: 44px 24px 0;
+      min-height: 276px;
       background: var(--shelf-back);
       border-radius: 10px 10px 0 0;
       overflow-x: auto;
-      box-shadow: inset 0 10px 26px rgba(0, 0, 0, 0.35);
+      overflow-y: hidden;
+      box-shadow:
+        inset 0 18px 34px rgba(0, 0, 0, 0.48),
+        inset 12px 0 22px rgba(0, 0, 0, 0.32),
+        inset -12px 0 22px rgba(0, 0, 0, 0.32);
     }
 
+    /* 天井スリットLEDダウンライト */
     .shelf-alcove::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 6%;
+      right: 6%;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, rgba(255, 224, 168, 0.85), rgba(255, 240, 210, 0.95), rgba(255, 224, 168, 0.85), transparent);
+      border-radius: 0 0 4px 4px;
+      box-shadow: 0 2px 18px 4px rgba(244, 199, 122, 0.32);
+      pointer-events: none;
+    }
+
+    .shelf-alcove::after {
       content: "";
       position: absolute;
       top: 0;
       left: 0;
       right: 0;
-      height: 110px;
+      height: 155px;
       background: var(--shelf-glow);
       pointer-events: none;
     }
 
+    /* 棚板＆真鍮銘板 */
     .shelf-plank {
-      height: 14px;
-      background: var(--shelf-board);
-      border-radius: 2px 2px 5px 5px;
-      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(255, 224, 180, 0.22);
+      height: 22px;
+      background:
+        repeating-linear-gradient(90deg, rgba(255,255,255,0.015) 0px, rgba(255,255,255,0.015) 2px, transparent 2px, transparent 9px),
+        var(--shelf-board);
+      border-radius: 2px 2px 6px 6px;
+      box-shadow:
+        0 14px 26px rgba(0, 0, 0, 0.45),
+        inset 0 1px 0 rgba(255, 232, 196, 0.28),
+        inset 0 -2px 4px rgba(0, 0, 0, 0.38);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 18px;
+      position: relative;
+      z-index: 2;
     }
 
+    .shelf-plate {
+      font-family: 'Cormorant Garamond', 'Inter', serif;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      color: #1c150c;
+      background: linear-gradient(135deg, #e7ca8d 0%, #b89149 55%, #d9b672 100%);
+      padding: 1px 9px;
+      border-radius: 2px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+      text-transform: uppercase;
+    }
+
+    .shelf-plate-sub {
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      color: rgba(255, 240, 215, 0.78);
+    }
+
+    /* 真鍮ブックエンド */
+    .shelf-bookend {
+      width: 10px;
+      height: 118px;
+      margin-left: 3px;
+      border-radius: 3px 3px 0 0;
+      background: linear-gradient(90deg, #8e6c32 0%, #e4c27f 45%, #a88240 85%, #6b4e1e 100%);
+      box-shadow: 3px 0 10px rgba(0, 0, 0, 0.45), inset 0 1px 1px rgba(255, 255, 255, 0.5);
+      flex-shrink: 0;
+      position: relative;
+    }
+
+    .shelf-bookend::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 26px;
+      height: 5px;
+      background: linear-gradient(180deg, #d7b26b, #8b6930);
+      border-radius: 0 2px 0 0;
+    }
+
+    /* プレミアム背表紙 */
     .spine {
       position: relative;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: space-between;
-      border-radius: 3px 3px 1px 1px;
-      padding: 12px 4px 10px;
+      border-radius: 4px 4px 1px 1px;
+      padding: 13px 4px 10px;
       color: #f8f4ec;
       cursor: pointer;
       flex-shrink: 0;
-      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, filter 0.25s ease;
-      box-shadow: inset 3px 0 6px rgba(255, 255, 255, 0.16), inset -4px 0 7px rgba(0, 0, 0, 0.34), 3px 0 8px rgba(0, 0, 0, 0.35);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease, filter 0.25s ease;
+      box-shadow:
+        inset 4px 0 6px rgba(255, 255, 255, 0.20),
+        inset 1px 0 1px rgba(255, 255, 255, 0.25),
+        inset -5px 0 8px rgba(0, 0, 0, 0.42),
+        3px 0 10px rgba(0, 0, 0, 0.42);
       user-select: none;
+      z-index: 1;
     }
 
-    .spine.lean-right { margin-left: 8px; margin-right: 10px; transform: rotate(-5deg); transform-origin: bottom center; }
-    .spine:hover { transform: translateY(-18px) scale(1.04) rotate(0deg); z-index: 10; filter: brightness(1.12); }
+    /* 天の小口＆花布（はなぎれ） */
+    .spine::before {
+      content: "";
+      position: absolute;
+      top: -3px;
+      left: 3px;
+      right: 3px;
+      height: 3px;
+      background: linear-gradient(90deg, #b8ab97, #efe8dc 50%, #a89b87);
+      border-radius: 2px 2px 0 0;
+      opacity: 0.78;
+    }
 
-    .spine-foil-top, .spine-foil-bottom { width: 68%; height: 1.5px; opacity: 0.55; border-radius: 1px; }
+    /* 微細なクロス装テクスチャ */
+    .spine::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(90deg, rgba(255,255,255,0.12) 0%, rgba(255,255,255,0.03) 26%, transparent 55%, rgba(0,0,0,0.22) 100%),
+        repeating-linear-gradient(0deg, rgba(255,255,255,0.018) 0px, rgba(255,255,255,0.018) 1px, transparent 1px, transparent 3px);
+      border-radius: inherit;
+      pointer-events: none;
+    }
+
+    .spine.lean-right {
+      margin-left: 10px;
+      margin-right: 12px;
+      transform: rotate(-6deg);
+      transform-origin: bottom center;
+    }
+
+    .spine:hover, .spine.is-active {
+      transform: translateY(-22px) scale(1.06) rotate(0deg);
+      box-shadow:
+        inset 4px 0 8px rgba(255, 255, 255, 0.30),
+        inset -5px 0 9px rgba(0, 0, 0, 0.42),
+        0 20px 34px rgba(0, 0, 0, 0.62),
+        0 0 18px rgba(212, 175, 106, 0.22);
+      z-index: 15;
+      filter: brightness(1.14);
+    }
+
+    /* 装丁①：クラシック革装バンド */
+    .spine.style-leather .spine-band {
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.22), rgba(0,0,0,0.38));
+      box-shadow: 0 1px 2px rgba(0,0,0,0.35);
+      pointer-events: none;
+    }
+    .spine.style-leather .spine-band.b1 { top: 22px; }
+    .spine.style-leather .spine-band.b2 { bottom: 38px; }
+
+    /* 装丁②：ツートン切り返し */
+    .spine.style-twotone .spine-lower-panel {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 56px;
+      background: rgba(14, 14, 18, 0.34);
+      border-top: 1px solid rgba(255, 255, 255, 0.22);
+      pointer-events: none;
+    }
+
+    /* 装丁③：ミニマル幾何学エンブレム */
+    .spine-emblem {
+      width: 11px;
+      height: 11px;
+      border: 1.3px solid currentColor;
+      transform: rotate(45deg);
+      opacity: 0.68;
+      margin-top: 2px;
+      flex-shrink: 0;
+    }
+
+    /* 装丁④：箔ライン */
+    .spine-foil-top, .spine-foil-bottom {
+      width: 72%;
+      height: 1.5px;
+      opacity: 0.62;
+      border-radius: 1px;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* 積読・読書中のしおり紐（スピン） */
+    .spine-ribbon {
+      position: absolute;
+      top: -11px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 7px;
+      height: 16px;
+      border-radius: 2px 2px 0 0;
+      clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 74%, 0 100%);
+      z-index: 4;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.45);
+    }
+
+    .spine-ribbon.reading { background: linear-gradient(180deg, #f3d48c, #c89c49); }
+    .spine-ribbon.tsundoku { background: linear-gradient(180deg, #98a8eb, #5f70ba); }
+
+    .spine-star-dot {
+      font-size: 9px;
+      font-weight: 700;
+      color: #f3d48c;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.7);
+      position: relative;
+      z-index: 2;
+      line-height: 1;
+    }
 
     .spine-title {
       writing-mode: vertical-rl;
       text-orientation: mixed;
       font-family: 'Shippori Mincho', serif;
       font-size: 12.5px;
-      font-weight: 600;
+      font-weight: 700;
       letter-spacing: 0.1em;
-      max-height: 148px;
+      max-height: 146px;
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
-      margin: 8px 0;
-      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
+      margin: 6px 0;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.55);
+      position: relative;
+      z-index: 2;
     }
 
     .spine-author {
       writing-mode: vertical-rl;
       font-size: 9px;
       letter-spacing: 0.08em;
-      opacity: 0.78;
+      opacity: 0.84;
       max-height: 44px;
       overflow: hidden;
       white-space: nowrap;
+      position: relative;
+      z-index: 2;
+    }
+
+    @media (max-width: 680px) {
+      .shelf-spotlight { grid-template-columns: 52px 1fr; padding: 12px 14px; }
+      .spotlight-thumb { width: 52px; height: 74px; }
+      .spotlight-action { display: none; }
+      .modern-shelf { padding: 14px 12px 18px; }
     }
 
     /* ========= ビュー3: インデックス ========= */
@@ -2922,42 +3217,156 @@
           el.addEventListener("click", () => openDetailModal(el.dataset.id));
         });
       } else if (state.view === "shelf") {
-        const perShelf = window.innerWidth < 640 ? 8 : window.innerWidth < 1024 ? 13 : 17;
+        const perShelf = window.innerWidth < 640 ? 8 : window.innerWidth < 1024 ? 13 : 16;
         const rows = [];
         for (let i = 0; i < books.length; i += perShelf) rows.push(books.slice(i, i + perShelf));
+        const bookMap = new Map(books.map(b => [String(b.id), b]));
 
-        const tiersHtml = rows.map(row => {
+        const buildSpotlightInner = (book) => {
+          const meta = GENRE_META[book.genre] || GENRE_META["現代小説・人間ドラマ"];
+          const st = book.status || "read";
+          const authorText = !book.author ? "著者未設定" : book.author.includes("・") ? "アンソロジー（5名）" : book.author;
+          const dateText = st === "read" && book.date ? `読了 ${formatDateJp(book.date)}` : STATUS_LABEL[st];
+          const seriesText = book.series ? ` · ${book.series}` : "";
+          const starsHtml = book.rating > 0
+            ? `<span style="color:#f3d48c;letter-spacing:0.08em;">${"★".repeat(book.rating)}${"☆".repeat(5 - book.rating)}</span>`
+            : "";
+          const thumbHtml = book.cover
+            ? `<img src="${escapeHtml(book.cover)}" alt="${escapeHtml(book.title)}">`
+            : `<div style="width:100%;height:100%;background:linear-gradient(160deg,${meta.to},${meta.from});display:flex;align-items:center;justify-content:center;padding:6px;text-align:center;color:#f5efe4;font-family:'Shippori Mincho',serif;font-size:10px;line-height:1.3;">${escapeHtml(book.title.slice(0, 8))}</div>`;
+          const descText = book.desc || book.memo || "背表紙にカーソルを合わせると表紙プレビューが切り替わり、クリックで詳細・感想を開けます。";
+
+          return `
+            <div class="spotlight-thumb">${thumbHtml}</div>
+            <div class="spotlight-body">
+              <div class="spotlight-kicker">
+                <span>${escapeHtml(meta.en)} · ${escapeHtml(book.genre)}</span>
+                <span class="list-status-badge ${st}">${STATUS_LABEL[st]}</span>
+                ${starsHtml}
+              </div>
+              <div class="spotlight-title">${escapeHtml(book.title)}</div>
+              <div class="spotlight-meta">${escapeHtml(authorText)} · ${escapeHtml(dateText)}${escapeHtml(seriesText)}</div>
+              <div class="spotlight-desc">${escapeHtml(descText)}</div>
+            </div>
+            <div class="spotlight-action">
+              <button type="button" class="icon-btn" id="spotlightOpenBtn">詳細を見る →</button>
+            </div>
+          `;
+        };
+
+        const styleList = ["style-leather", "style-twotone", "style-minimal", "style-editorial"];
+
+        const tiersHtml = rows.map((row, tierIdx) => {
           const spines = row.map((book, idx) => {
             const meta = GENRE_META[book.genre] || GENRE_META["現代小説・人間ドラマ"];
-            const seed = Number(book.no) || (idx + 1) * 7;
+            const seed = Number(book.no) || Array.from(String(book.id || idx)).reduce((a, c) => a + c.charCodeAt(0), 0);
             const shade = ((seed * 13) % 19) - 9;
-            const bg = `linear-gradient(180deg, ${adjustColor(meta.to, shade)} 0%, ${adjustColor(meta.from, shade)} 100%)`;
-            const height = 188 + ((seed * 17) % 34);
-            const width = 42 + ((seed * 7) % 14);
+            const bg = `linear-gradient(180deg, ${adjustColor(meta.to, shade)} 0%, ${adjustColor(meta.from, shade - 4)} 100%)`;
+            const height = 192 + ((seed * 17) % 36);
+            const width = 42 + ((seed * 7) % 15);
             const shortAuthor = !book.author ? "" : book.author.includes("・") ? "選集" : book.author.split(" ")[0];
-            const leanClass = (idx === row.length - 1 && row.length < perShelf - 1 && row.length > 3) ? "lean-right" : "";
             const st = book.status || "read";
+            const bindingStyle = styleList[seed % styleList.length];
             const tipDate = st === "read" && book.date ? `（読了: ${formatDateJp(book.date)}）` : `（${STATUS_LABEL[st]}）`;
             const tipStar = book.rating > 0 ? ` ★${book.rating}` : "";
+
+            const ribbonHtml = (st === "reading" || st === "tsundoku")
+              ? `<span class="spine-ribbon ${st}" title="${STATUS_LABEL[st]}"></span>`
+              : "";
+            const starHtml = book.rating > 0
+              ? `<span class="spine-star-dot" title="評価 ★${book.rating}">★${book.rating}</span>`
+              : "";
+
+            let decorHtml = "";
+            let topAccent = `<span class="spine-foil-top" style="background:${meta.foil};"></span>`;
+            let bottomAccent = `<span class="spine-foil-bottom" style="background:${meta.foil};"></span>`;
+
+            if (bindingStyle === "style-leather") {
+              decorHtml = `<span class="spine-band b1"></span><span class="spine-band b2"></span>`;
+            } else if (bindingStyle === "style-twotone") {
+              decorHtml = `<span class="spine-lower-panel"></span>`;
+              bottomAccent = "";
+            } else if (bindingStyle === "style-minimal") {
+              topAccent = `<span class="spine-emblem" style="color:${meta.foil};"></span>`;
+            }
+
             return `
-              <div class="spine ${leanClass}"
+              <div class="spine ${bindingStyle}"
+                   tabindex="0"
+                   role="button"
                    data-id="${escapeHtml(book.id)}"
                    style="background:${bg};height:${height}px;width:${width}px;"
                    title="${escapeHtml(book.title)} / ${escapeHtml(book.author || "")}${tipDate}${tipStar}">
-                <span class="spine-foil-top" style="background:${meta.foil};"></span>
+                ${ribbonHtml}
+                ${decorHtml}
+                ${topAccent}
+                ${starHtml}
                 <div class="spine-title">${escapeHtml(book.title)}</div>
                 <div class="spine-author">${escapeHtml(shortAuthor)}</div>
-                <span class="spine-foil-bottom" style="background:${meta.foil};"></span>
+                ${bottomAccent}
               </div>
             `;
           }).join("");
 
-          return `<div class="shelf-tier"><div class="shelf-alcove">${spines}</div><div class="shelf-plank"></div></div>`;
+          const bookendHtml = row.length < perShelf ? `<div class="shelf-bookend" aria-hidden="true"></div>` : "";
+          const datedInRow = row.filter(b => b.date);
+          let tierSub = `${row.length} BOOKS`;
+          if (state.sort === "genre") {
+            tierSub = `${row[0].genre} · ${row.length}冊`;
+          } else if (datedInRow.length >= 2) {
+            const firstYm = datedInRow[0].date.slice(0, 7).replace("-", ".");
+            const lastYm = datedInRow[datedInRow.length - 1].date.slice(0, 7).replace("-", ".");
+            tierSub = firstYm === lastYm ? `${firstYm} · ${row.length}冊` : `${firstYm} – ${lastYm} · ${row.length}冊`;
+          }
+
+          return `
+            <div class="shelf-tier">
+              <div class="shelf-alcove">${spines}${bookendHtml}</div>
+              <div class="shelf-plank">
+                <span class="shelf-plate">SHELF ${String(tierIdx + 1).padStart(2, "0")}</span>
+                <span class="shelf-plate-sub">${escapeHtml(tierSub)}</span>
+              </div>
+            </div>
+          `;
         }).join("");
 
-        container.innerHTML = `<div class="modern-shelf">${tiersHtml}</div>`;
+        let activeSpotlightId = String(books[0].id);
+        container.innerHTML = `
+          <div class="shelf-spotlight" id="shelfSpotlight" style="cursor:pointer;" title="クリックで詳細を開く">
+            ${buildSpotlightInner(books[0])}
+          </div>
+          <div class="modern-shelf">${tiersHtml}</div>
+        `;
+
+        const spotlightEl = document.getElementById("shelfSpotlight");
+        let activeSpineEl = container.querySelector(".spine");
+        if (activeSpineEl) activeSpineEl.classList.add("is-active");
+
+        const setSpotlight = (id, spineEl) => {
+          const target = bookMap.get(String(id));
+          if (!target) return;
+          activeSpotlightId = String(id);
+          spotlightEl.innerHTML = buildSpotlightInner(target);
+          spotlightEl.classList.add("active");
+          if (activeSpineEl && activeSpineEl !== spineEl) activeSpineEl.classList.remove("is-active");
+          if (spineEl) {
+            spineEl.classList.add("is-active");
+            activeSpineEl = spineEl;
+          }
+        };
+
+        spotlightEl.addEventListener("click", () => openDetailModal(activeSpotlightId));
+
         container.querySelectorAll(".spine").forEach(el => {
+          el.addEventListener("mouseenter", () => setSpotlight(el.dataset.id, el));
+          el.addEventListener("focus", () => setSpotlight(el.dataset.id, el));
           el.addEventListener("click", () => openDetailModal(el.dataset.id));
+          el.addEventListener("keydown", e => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              openDetailModal(el.dataset.id);
+            }
+          });
         });
       } else {
         const rowsHtml = books.map(book => {

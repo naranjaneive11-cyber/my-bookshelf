@@ -1,4 +1,4 @@
-const CACHE_NAME = "my-bookshelf-pwa-v3";
+const CACHE_NAME = "my-bookshelf-pwa-v4";
 const CORE_ASSETS = [
   "./",
   "./index.html",
