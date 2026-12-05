@@ -253,7 +253,40 @@ const KNOWN_ISBNS = {
   [normalizeTitleKey("いつか君が運命の人Ⅰ")]: ["9784087448900", "9784087718300"],
   [normalizeTitleKey("いつか君が運命の人Ⅱ")]: ["9784087448917", "9784087718300"],
   [normalizeTitleKey("最果てキッチン")]: ["9784591189283"],
-  [normalizeTitleKey("砂時計のくれた恋する時間")]: ["9784049138221"]
+  [normalizeTitleKey("砂時計のくれた恋する時間")]: ["9784049138221"],
+  [normalizeTitleKey("株式会社タイムカプセル社")]: ["9784799328415", "9784799318157"],
+  [normalizeTitleKey("ギャルにひかれて寺マルシェ")]: ["9784041160312"],
+  [normalizeTitleKey("ママはもういないんだ")]: ["9784022521583"],
+  [normalizeTitleKey("信念")]: ["9784491059662"],
+  [normalizeTitleKey("独眼竜、駆ける")]: ["9784620108858"]
+};
+
+const KNOWN_META = {
+  [normalizeTitleKey("株式会社タイムカプセル社")]: {
+    author: "喜多川 泰",
+    genre: "自己啓発・教育・ビジネス",
+    desc: "10年前の自分からの手紙を届ける仕事を通じ、人生の再出発を描く感動作。"
+  },
+  [normalizeTitleKey("ギャルにひかれて寺マルシェ")]: {
+    author: "宮島 未奈",
+    genre: "青春・スポーツ・お仕事",
+    desc: "30歳の酒屋店主とギャル尼僧の同級生らが繰り広げる痛快青春エンタメ小説。"
+  },
+  [normalizeTitleKey("ママはもういないんだ")]: {
+    author: "宇山 佳佑",
+    genre: "現代小説・人間ドラマ",
+    desc: "亡き妻の手紙と地図を頼りに、売れない俳優が幼い息子と旅に出る家族の感動作。"
+  },
+  [normalizeTitleKey("信念")]: {
+    author: "オレクサンドル・ジンチェンコ",
+    genre: "エッセイ・ノンフィクション・教養",
+    desc: "ウクライナ代表サッカー選手ジンチェンコが栄光と祖国への想いを綴る自伝。"
+  },
+  [normalizeTitleKey("独眼竜、駆ける")]: {
+    author: "佐々木 功",
+    genre: "歴史・時代",
+    desc: "摺上原の戦いから秀吉との対峙まで、若き伊達政宗の宿命と絆を描く歴史小説。"
+  }
 };
 
 async function tryDownloadImageTo(url, fileStem) {
@@ -535,21 +568,22 @@ async function main() {
     const key = normalizeTitleKey(title);
     const prev = existingByTitle.get(key);
     const dup = mergedByTitle.get(key);
+    const km = KNOWN_META[key];
 
     // 同一タイトルがNotionに重複している場合は、読了日や表紙画像がある方を統合して1件にまとめる
     const merged = {
-      id: prev?.id || `n_${page.id.replace(/-/g, "").slice(0, 12)}`,
+      id: prev?.id && prev.id !== "n_42d2fa01fdfd" ? prev.id : `n_${page.id.replace(/-/g, "")}`,
       no: 0,
       status: (dup?.status === "read" || status === "read") ? "read" : status,
       date: date || dup?.date || prev?.date || "",
       title: prev?.title || title,
-      author: prev?.author || author || dup?.author || "",
-      genre: (GENRE_ORDER.includes(notionGenre) ? notionGenre : prev?.genre) || dup?.genre || "現代小説・人間ドラマ",
-      series: prev?.series || dup?.series || "",
-      desc: prev?.desc || dup?.desc || "",
+      author: km?.author || prev?.author || author || dup?.author || "",
+      genre: (GENRE_ORDER.includes(notionGenre) ? notionGenre : (km?.genre || prev?.genre)) || dup?.genre || "現代小説・人間ドラマ",
+      series: km?.series || prev?.series || dup?.series || "",
+      desc: km?.desc || prev?.desc || dup?.desc || "",
       memo: memo || dup?.memo || prev?.memo || "",
       rating: prev?.rating || dup?.rating || 0,
-      cover: coverPath || dup?.cover || prev?.cover || "",
+      cover: coverPath || dup?.cover || (prev?.cover === "covers/auto_n_42d2fa01fdfd.jpg" ? "" : prev?.cover) || "",
       url: page.url || dup?.url || prev?.url || ""
     };
 
