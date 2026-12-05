@@ -648,6 +648,68 @@
     .genre-pill.active { background: var(--text); color: var(--bg); border-color: var(--text); font-weight: 600; }
     .genre-pill .dot { width: 7px; height: 7px; border-radius: 50%; }
 
+    .rating-pills {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .rating-pills-label {
+      font-size: 11px;
+      color: var(--text-muted);
+      letter-spacing: 0.06em;
+      margin-right: 4px;
+    }
+
+    .rating-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 12px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .rating-pill .star-ico { color: var(--accent); font-size: 12px; }
+    .rating-pill:hover { border-color: var(--accent); color: var(--text); }
+    .rating-pill.active { background: var(--accent); border-color: var(--accent); color: #14120e; font-weight: 600; }
+    .rating-pill.active .star-ico { color: #14120e; }
+
+    .caption-star {
+      color: var(--accent);
+      font-weight: 600;
+      margin-left: 4px;
+    }
+
+    .modal-quick-stars {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .modal-quick-star-btn {
+      border: none;
+      background: transparent;
+      font-size: 22px;
+      line-height: 1;
+      color: var(--border-strong);
+      cursor: pointer;
+      padding: 2px;
+      transition: transform 0.15s, color 0.15s;
+    }
+
+    .modal-quick-star-btn.on { color: var(--accent); }
+    .modal-quick-star-btn:hover { transform: scale(1.18); color: var(--accent); }
+
     .status-line {
       display: flex;
       align-items: center;
@@ -1920,6 +1982,7 @@
           <select id="sortSelect" class="sort-select" aria-label="並び替え">
             <option value="date-desc">読了・登録（新しい順）</option>
             <option value="date-asc">読了・登録（古い順）</option>
+            <option value="rating-desc">評価の高い順</option>
             <option value="genre">ジャンル順</option>
             <option value="author">著者名順</option>
             <option value="title">タイトル順</option>
@@ -1943,6 +2006,7 @@
       </div>
 
       <div class="genre-pills" id="genrePills"></div>
+      <div class="rating-pills" id="ratingPills"></div>
     </section>
 
     <div class="status-line">
@@ -2371,6 +2435,7 @@
       genre: "ALL",
       author: "ALL",
       month: "ALL",
+      rating: "ALL",
       year: "2026",
       sort: "date-desc",
       view: "gallery"
@@ -2714,6 +2779,41 @@
       });
     }
 
+    function renderRatingPills() {
+      const list = getStatusBooks();
+      const container = document.getElementById("ratingPills");
+      const counts = { 5: 0, 4: 0, 3: 0, 2: 0, 1: 0, 0: 0 };
+      list.forEach(b => {
+        const r = Number(b.rating) || 0;
+        if (counts[r] !== undefined) counts[r]++;
+      });
+
+      const items = [
+        { key: "ALL", label: "すべて", count: list.length, star: false },
+        { key: "5", label: "5", count: counts[5], star: true },
+        { key: "4", label: "4", count: counts[4], star: true },
+        { key: "3", label: "3", count: counts[3], star: true },
+        { key: "2", label: "2", count: counts[2], star: true },
+        { key: "1", label: "1", count: counts[1], star: true },
+        { key: "0", label: "未評価", count: counts[0], star: false }
+      ];
+
+      container.innerHTML =
+        `<span class="rating-pills-label">評価</span>` +
+        items.map(it => `
+          <button type="button" class="rating-pill ${state.rating === it.key ? "active" : ""}" data-rating="${it.key}">
+            ${it.star ? `<span class="star-ico">★</span>` : ""}${it.label} (${it.count})
+          </button>
+        `).join("");
+
+      container.querySelectorAll(".rating-pill").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.rating = btn.dataset.rating;
+          renderAll();
+        });
+      });
+    }
+
     function toggleGenreFilter(genre) {
       state.genre = state.genre === genre ? "ALL" : genre;
       renderAll();
@@ -2727,6 +2827,7 @@
         if (state.genre !== "ALL" && b.genre !== state.genre) return false;
         if (state.author !== "ALL" && b.author !== state.author) return false;
         if (state.month !== "ALL" && !(st === "read" && b.date && b.date.startsWith(state.month))) return false;
+        if (state.rating !== "ALL" && String(Number(b.rating) || 0) !== state.rating) return false;
         if (q) {
           const hay = `${b.title} ${b.author} ${b.genre} ${b.series} ${b.desc} ${b.memo || ""} ${b.date || ""}`.toLowerCase();
           if (!hay.includes(q)) return false;
@@ -2739,6 +2840,8 @@
         sorted.sort((a, b) => (b.date || "9999-99-99").localeCompare(a.date || "9999-99-99") || (b.createdAt || 0) - (a.createdAt || 0) || (a.no || 0) - (b.no || 0));
       } else if (state.sort === "date-asc") {
         sorted.sort((a, b) => (a.date || "0000-00-00").localeCompare(b.date || "0000-00-00") || (b.no || 0) - (a.no || 0));
+      } else if (state.sort === "rating-desc") {
+        sorted.sort((a, b) => ((Number(b.rating) || 0) - (Number(a.rating) || 0)) || (b.date || "").localeCompare(a.date || ""));
       } else if (state.sort === "genre") {
         sorted.sort((a, b) =>
           ((GENRE_META[a.genre]?.order || 99) - (GENRE_META[b.genre]?.order || 99)) ||
@@ -2758,7 +2861,7 @@
       const countEl = document.getElementById("resultCount");
       const resetBtn = document.getElementById("resetFilterBtn");
 
-      const isFiltered = state.query || state.genre !== "ALL" || state.author !== "ALL" || state.month !== "ALL";
+      const isFiltered = state.query || state.genre !== "ALL" || state.author !== "ALL" || state.month !== "ALL" || state.rating !== "ALL";
       resetBtn.classList.toggle("visible", Boolean(isFiltered));
 
       const statusText = state.status === "ALL" ? "" : `${STATUS_LABEL[state.status]} · `;
@@ -2766,6 +2869,7 @@
         const parts = [];
         if (state.month !== "ALL") parts.push(`${state.month.slice(0, 4)}年${Number(state.month.slice(5, 7))}月`);
         if (state.genre !== "ALL") parts.push(state.genre);
+        if (state.rating !== "ALL") parts.push(state.rating === "0" ? "未評価" : `★${state.rating}`);
         if (state.author !== "ALL") parts.push(state.author);
         if (state.query) parts.push(`「${state.query}」`);
         countEl.textContent = `${statusText}${books.length} 冊が該当（${parts.join(" / ")}）`;
@@ -2799,6 +2903,7 @@
             ${books.map(book => {
               const st = book.status || "read";
               const subRight = st === "read" && book.date ? ` · ${formatMonthDay(book.date)}` : st !== "read" ? ` · ${STATUS_LABEL[st]}` : "";
+              const starHtml = book.rating > 0 ? `<span class="caption-star">★${book.rating}</span>` : "";
               const authorShort = !book.author ? "著者未設定" : book.author.includes("・") ? "アンソロジー" : book.author;
               return `
                 <div class="book-stage" data-id="${escapeHtml(book.id)}">
@@ -2806,7 +2911,7 @@
                   <div class="book-floor-shadow"></div>
                   <div class="book-caption">
                     <div class="book-caption-title" title="${escapeHtml(book.title)}">${escapeHtml(book.title)}</div>
-                    <div class="book-caption-meta">${escapeHtml(authorShort)}${subRight}</div>
+                    <div class="book-caption-meta">${escapeHtml(authorShort)}${subRight}${starHtml}</div>
                   </div>
                 </div>
               `;
@@ -2833,11 +2938,12 @@
             const leanClass = (idx === row.length - 1 && row.length < perShelf - 1 && row.length > 3) ? "lean-right" : "";
             const st = book.status || "read";
             const tipDate = st === "read" && book.date ? `（読了: ${formatDateJp(book.date)}）` : `（${STATUS_LABEL[st]}）`;
+            const tipStar = book.rating > 0 ? ` ★${book.rating}` : "";
             return `
               <div class="spine ${leanClass}"
                    data-id="${escapeHtml(book.id)}"
                    style="background:${bg};height:${height}px;width:${width}px;"
-                   title="${escapeHtml(book.title)} / ${escapeHtml(book.author || "")}${tipDate}">
+                   title="${escapeHtml(book.title)} / ${escapeHtml(book.author || "")}${tipDate}${tipStar}">
                 <span class="spine-foil-top" style="background:${meta.foil};"></span>
                 <div class="spine-title">${escapeHtml(book.title)}</div>
                 <div class="spine-author">${escapeHtml(shortAuthor)}</div>
@@ -2858,12 +2964,13 @@
           const meta = GENRE_META[book.genre] || GENRE_META["現代小説・人間ドラマ"];
           const st = book.status || "read";
           const seriesHtml = book.series ? `<span class="list-series">${escapeHtml(book.series)}</span>` : "";
+          const starHtml = book.rating > 0 ? `<span class="caption-star">★${book.rating}</span>` : "";
           const authorText = !book.author ? "—" : book.author.includes("・") ? "凪良ゆう 他4名" : book.author;
           return `
             <div class="list-row" data-id="${escapeHtml(book.id)}">
               <div class="list-date">${st === "read" ? formatDateDot(book.date) : "—"}</div>
               <div><span class="list-status-badge ${st}">${STATUS_LABEL[st]}</span></div>
-              <div class="list-title">${escapeHtml(book.title)}${seriesHtml}</div>
+              <div class="list-title">${escapeHtml(book.title)}${seriesHtml}${starHtml}</div>
               <div class="list-author">${escapeHtml(authorText)}</div>
               <div class="list-genre"><span class="legend-dot" style="background:${meta.to};"></span>${escapeHtml(book.genre)}</div>
               <div class="list-desc">${escapeHtml(book.desc || book.memo || "")}</div>
@@ -2893,6 +3000,30 @@
     // ========= 詳細モーダル =========
     let currentDetailBook = null;
 
+    function renderDetailQuickStars(book) {
+      const starsEl = document.getElementById("modalStars");
+      const current = Number(book.rating) || 0;
+      starsEl.style.display = "flex";
+      starsEl.innerHTML = `
+        <div class="modal-quick-stars" title="クリックで星評価を変更（同じ星で解除）">
+          ${[1, 2, 3, 4, 5].map(v => `
+            <button type="button" class="modal-quick-star-btn ${v <= current ? "on" : ""}" data-qstar="${v}" aria-label="星${v}">★</button>
+          `).join("")}
+        </div>
+      `;
+      starsEl.querySelectorAll(".modal-quick-star-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const val = Number(btn.dataset.qstar);
+          book.rating = (Number(book.rating) || 0) === val ? 0 : val;
+          saveBooks();
+          renderDetailQuickStars(book);
+          renderRatingPills();
+          renderBooks();
+          showToast(book.rating > 0 ? `『${book.title}』を ★${book.rating} に設定しました` : `『${book.title}』の星評価を解除しました`);
+        });
+      });
+    }
+
     function openDetailModal(bookId) {
       const book = BOOKS.find(b => b.id === bookId);
       if (!book) return;
@@ -2902,13 +3033,7 @@
       const st = book.status || "read";
 
       document.getElementById("modalVisual").innerHTML = createBookCoverHtml(book, false);
-      const starsEl = document.getElementById("modalStars");
-      if (book.rating > 0) {
-        starsEl.textContent = "★".repeat(book.rating) + "☆".repeat(5 - book.rating);
-        starsEl.style.display = "block";
-      } else {
-        starsEl.style.display = "none";
-      }
+      renderDetailQuickStars(book);
 
       document.getElementById("modalKicker").textContent = `${meta.en} / ${book.genre}`;
       document.getElementById("modalTitle").textContent = book.title;
@@ -3429,6 +3554,7 @@
       renderGenreInsights();
       renderAuthorChips();
       renderGenrePills();
+      renderRatingPills();
       renderBooks();
     }
 
@@ -3487,6 +3613,7 @@
       state.genre = "ALL";
       state.author = "ALL";
       state.month = "ALL";
+      state.rating = "ALL";
       searchInput.value = "";
       clearSearchBtn.classList.remove("visible");
       renderAll();
@@ -3507,6 +3634,7 @@
       state.author = currentDetailBook.author;
       state.genre = "ALL";
       state.month = "ALL";
+      state.rating = "ALL";
       closeDetailModal();
       renderAll();
     });
