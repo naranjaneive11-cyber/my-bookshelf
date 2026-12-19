@@ -1832,6 +1832,228 @@
       overflow-y: auto;
     }
 
+    /* 公式表紙ビジュアルピッカー */
+    .cover-finder-panel {
+      background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 9%, var(--bg-elevated)), color-mix(in srgb, var(--bg) 70%, transparent));
+      border: 1px solid color-mix(in srgb, var(--accent) 34%, var(--border));
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin: 4px 0 6px;
+    }
+
+    .cover-finder-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .cover-finder-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .cover-finder-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .cover-finder-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 16px;
+      border-radius: 999px;
+      border: none;
+      background: var(--accent);
+      color: #14120e;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: filter 0.18s, transform 0.18s;
+      white-space: nowrap;
+    }
+
+    .cover-finder-btn:hover { filter: brightness(1.08); transform: translateY(-1px); }
+    .cover-finder-btn:disabled { opacity: 0.6; cursor: wait; transform: none; }
+
+    .cover-finder-status {
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      line-height: 1.5;
+      min-height: 17px;
+    }
+
+    .cover-finder-status.loading { color: var(--accent); font-weight: 500; }
+    .cover-finder-status.ok { color: var(--status-read); font-weight: 500; }
+    .cover-finder-status.err { color: var(--danger); }
+
+    .cover-candidates-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+      max-height: 300px;
+      overflow-y: auto;
+      padding: 2px 2px 4px;
+    }
+
+    .cover-candidates-grid:empty { display: none; margin-top: 0; }
+
+    .cover-cand-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      padding: 8px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text);
+      text-align: left;
+      cursor: pointer;
+      transition: transform 0.18s, border-color 0.18s, box-shadow 0.18s;
+    }
+
+    .cover-cand-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.25);
+    }
+
+    .cover-cand-card.selected {
+      border-color: var(--accent);
+      background: color-mix(in srgb, var(--accent) 12%, var(--bg-elevated));
+      box-shadow: 0 0 0 1px var(--accent);
+    }
+
+    .cover-cand-badge {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      font-size: 9.5px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 999px;
+      background: rgba(12, 14, 18, 0.82);
+      color: #f3efe8;
+      backdrop-filter: blur(4px);
+    }
+
+    .cover-cand-card.selected .cover-cand-badge {
+      background: var(--accent);
+      color: #14120e;
+    }
+
+    .cover-cand-img-wrap {
+      width: 100%;
+      aspect-ratio: 2 / 3;
+      border-radius: 6px;
+      overflow: hidden;
+      background: color-mix(in srgb, var(--bg) 75%, transparent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 7px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.28);
+    }
+
+    .cover-cand-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .cover-cand-title {
+      font-size: 11px;
+      font-weight: 600;
+      line-height: 1.35;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      color: var(--text);
+    }
+
+    .cover-cand-author {
+      font-size: 10px;
+      color: var(--text-muted);
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .cover-ext-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-top: 10px;
+      padding-top: 9px;
+      border-top: 1px dashed var(--border);
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .cover-ext-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-elevated);
+      color: var(--text-secondary);
+      font-size: 11px;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .cover-ext-link:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .scan-drawer {
+      margin-top: 18px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: color-mix(in srgb, var(--bg) 55%, transparent);
+      overflow: hidden;
+    }
+
+    .scan-drawer > summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 11px 14px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      user-select: none;
+    }
+
+    .scan-drawer > summary::-webkit-details-marker { display: none; }
+    .scan-drawer > summary:hover { color: var(--accent); }
+    .scan-drawer[open] > summary { border-bottom: 1px solid var(--border); color: var(--accent); }
+    .scan-drawer-body { padding: 14px; }
+    .scan-drawer .scan-box { margin-bottom: 0; border: none; padding: 0; background: transparent; }
+
     .lookup-item {
       display: flex;
       align-items: center;
@@ -2352,67 +2574,6 @@
       <button type="button" class="modal-close" id="formCloseBtn" aria-label="閉じる">×</button>
       <h2 class="form-title" id="formModalTitle">新しい本を登録</h2>
 
-      <!-- 写真から自動読み取りパネル -->
-      <div class="scan-box">
-        <div class="scan-head">
-          <span class="scan-title">
-            <svg viewBox="0 0 24 24" style="width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2;"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
-            本の写真を撮るだけで自動登録（表紙・タイトル・著者・ジャンル）
-          </span>
-          <button type="button" class="scan-key-toggle" id="aiKeyToggleBtn">AI読み取り設定</button>
-        </div>
-
-        <div class="scan-actions">
-          <button type="button" class="scan-btn primary" id="startCameraBtn">
-            <svg viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
-            <span>カメラで撮影する</span>
-          </button>
-          <button type="button" class="scan-btn" id="pickPhotoBtn">
-            <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
-            <span>写真を選ぶ</span>
-          </button>
-          <input type="file" id="scanPhotoInput" accept="image/*" capture="environment" style="display:none;">
-        </div>
-
-        <!-- ライブカメラプレビュー -->
-        <div class="camera-stage" id="cameraStage">
-          <div class="camera-video-wrap">
-            <video id="cameraVideo" autoplay playsinline muted></video>
-            <div class="camera-guide" title="本の表紙を枠に合わせて撮影"></div>
-          </div>
-          <div class="camera-controls">
-            <button type="button" class="btn-gold" id="capturePhotoBtn">📸 表紙を撮影して読み取る</button>
-            <button type="button" class="btn-ghost" id="stopCameraBtn" style="color:#f3efe8;border-color:rgba(255,255,255,0.28);">カメラを閉じる</button>
-          </div>
-        </div>
-
-        <!-- AI（Gemini）APIキー設定欄 -->
-        <div class="ai-key-panel" id="aiKeyPanel">
-          <div>
-            表紙の写真からタイトル・著者・ジャンル・あらすじを自動読み取りするには、無料の <strong>Gemini APIキー</strong> を1回だけ登録します（このPCのブラウザ内にのみ保存され、バックアップには含まれません）。
-            <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer" style="color:var(--accent);text-decoration:underline;margin-left:4px;">無料でキーを取得 ↗</a>
-          </div>
-          <div class="ai-key-row">
-            <input type="password" id="geminiKeyInput" placeholder="AIza... で始まるGemini APIキーを貼り付け">
-            <button type="button" class="btn-gold" id="saveGeminiKeyBtn" style="padding:7px 14px;font-size:12px;">保存</button>
-            <button type="button" class="btn-ghost" id="clearGeminiKeyBtn" style="padding:7px 10px;font-size:12px;">削除</button>
-          </div>
-        </div>
-
-        <div class="scan-status" id="scanStatus">表紙を撮る（または写真を選ぶ）と、表紙画像の登録と情報の自動読み取りを行います。裏表紙のバーコード（ISBN）写真にも対応しています。</div>
-      </div>
-
-      <!-- かんたん書籍検索 -->
-      <div class="lookup-box">
-        <span class="lookup-label">手元に本がない場合：タイトルやISBNコードで検索</span>
-        <div class="lookup-row">
-          <input type="text" id="lookupInput" placeholder="例: 成瀬は天下を取りにいく / 9784103549512">
-          <button type="button" class="btn-gold" id="lookupBtn">検索</button>
-        </div>
-        <div class="lookup-status" id="lookupStatus"></div>
-        <div class="lookup-results" id="lookupResults"></div>
-      </div>
-
       <form id="bookForm">
         <input type="hidden" id="editId">
 
@@ -2423,14 +2584,54 @@
         </div>
 
         <div class="form-grid">
-          <div class="form-field full">
+          <div class="form-field">
             <label for="fTitle">タイトル（必須）</label>
-            <input type="text" id="fTitle" required placeholder="本のタイトルを入力">
+            <input type="text" id="fTitle" required placeholder="例: 上京物語 / 成瀬は天下を取りにいく">
           </div>
 
           <div class="form-field">
             <label for="fAuthor">著者名</label>
-            <input type="text" id="fAuthor" placeholder="例: 今村 翔吾">
+            <input type="text" id="fAuthor" placeholder="例: 喜多川 泰 / 宮島 未奈">
+          </div>
+
+          <!-- タイトル・著者名から公式表紙を探すパネル -->
+          <div class="form-field full">
+            <div class="cover-finder-panel" id="coverFinderPanel">
+              <div class="cover-finder-head">
+                <span class="cover-finder-title">
+                  <svg viewBox="0 0 24 24" style="width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2;"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                  ネットから公式の表紙画像を検索
+                </span>
+                <div class="cover-finder-actions">
+                  <button type="button" class="cover-finder-btn" id="findOfficialCoverBtn">🔍 タイトル・著者から公式表紙を探す</button>
+                </div>
+              </div>
+              <div class="cover-finder-status" id="coverFinderStatus">上の「タイトル」と「著者名」を入れてボタンを押すと、公式の表紙画像候補が一覧で表示されます（タップでそのまま設定）。</div>
+              <div class="cover-candidates-grid" id="coverCandidatesGrid"></div>
+              <div class="cover-ext-links" id="coverExtLinks" style="display:none;">
+                <span>別の版・装丁を探す：</span>
+                <a class="cover-ext-link" id="extLinkGoogleImg" href="#" target="_blank" rel="noopener noreferrer">Google画像検索 ↗</a>
+                <a class="cover-ext-link" id="extLinkKinokuniya" href="#" target="_blank" rel="noopener noreferrer">紀伊國屋書店 ↗</a>
+                <a class="cover-ext-link" id="extLinkAmazon" href="#" target="_blank" rel="noopener noreferrer">Amazon ↗</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-field full">
+            <label>表紙画像（上の検索で選ぶか、画像ファイル選択・URL貼り付け・Ctrl+Vペースト）</label>
+            <div class="cover-upload-row">
+              <div class="cover-preview-mini" id="coverPreviewMini">未設定</div>
+              <div style="display:grid;gap:8px;">
+                <div class="dropzone" id="coverDropzone">
+                  保存した表紙画像をドラッグ＆ドロップ、クリックして選択、または Ctrl+V で貼り付け
+                  <input type="file" id="coverFileInput" accept="image/*" style="display:none;">
+                </div>
+                <div style="display:flex;gap:6px;">
+                  <input type="url" id="fCoverUrl" placeholder="またはネットの表紙画像URLを貼り付け (https://...)" style="flex:1;padding:7px 10px;font-size:12px;">
+                  <button type="button" class="btn-ghost" id="clearCoverBtn" style="padding:6px 10px;font-size:11.5px;">クリア</button>
+                </div>
+              </div>
+            </div>
           </div>
 
           <div class="form-field">
@@ -2448,33 +2649,6 @@
             <input type="text" id="fSeries" placeholder="例: 成瀬 / イクサガミ">
           </div>
 
-          <div class="form-field full">
-            <label>表紙画像（任意・未設定なら自動でスタイリッシュ装丁になります）</label>
-            <div class="cover-upload-row">
-              <div class="cover-preview-mini" id="coverPreviewMini">未設定</div>
-              <div style="display:grid;gap:8px;">
-                <div class="dropzone" id="coverDropzone">
-                  ここに表紙画像をドラッグ＆ドロップ、またはクリックして選択
-                  <input type="file" id="coverFileInput" accept="image/*" style="display:none;">
-                </div>
-                <div style="display:flex;gap:6px;">
-                  <input type="url" id="fCoverUrl" placeholder="または表紙画像のURLを貼り付け (https://...)" style="flex:1;padding:7px 10px;font-size:12px;">
-                  <button type="button" class="btn-ghost" id="clearCoverBtn" style="padding:6px 10px;font-size:11.5px;">クリア</button>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="form-field full">
-            <label for="fDesc">あらすじ・一言紹介（任意）</label>
-            <input type="text" id="fDesc" placeholder="どんな本か一言でメモ">
-          </div>
-
-          <div class="form-field full">
-            <label for="fMemo">感想・気になった理由メモ（任意）</label>
-            <textarea id="fMemo" rows="2" placeholder="読んだ感想や、積読にしたきっかけなど"></textarea>
-          </div>
-
           <div class="form-field">
             <label>おすすめ度・星評価（任意）</label>
             <div class="star-picker" id="starPicker">
@@ -2486,8 +2660,18 @@
             </div>
           </div>
 
-          <div class="form-field">
-            <label for="fUrl">参考リンク（NotionやAmazon等・任意）</label>
+          <div class="form-field full">
+            <label for="fDesc">あらすじ・一言紹介（任意）</label>
+            <input type="text" id="fDesc" placeholder="どんな本か一言でメモ（検索候補を選ぶと自動補完されます）">
+          </div>
+
+          <div class="form-field full">
+            <label for="fMemo">感想・気になった理由メモ（任意）</label>
+            <textarea id="fMemo" rows="2" placeholder="読んだ感想や、積読にしたきっかけなど"></textarea>
+          </div>
+
+          <div class="form-field full">
+            <label for="fUrl">参考リンク（書店ページ・Notion等・任意）</label>
             <input type="url" id="fUrl" placeholder="https://...">
           </div>
         </div>
@@ -2497,6 +2681,76 @@
           <button type="submit" class="btn-gold" id="formSubmitBtn">書棚に保存する</button>
         </div>
       </form>
+
+      <!-- 補助ツール：カメラ撮影・バーコード(ISBN)検索 -->
+      <details class="scan-drawer" id="scanDrawer">
+        <summary>
+          <span>📷 その他の登録方法：カメラ撮影・裏表紙バーコード（ISBN）・AI読み取り</span>
+          <span style="font-size:11px;opacity:0.75;">開閉 ▾</span>
+        </summary>
+        <div class="scan-drawer-body">
+          <!-- ISBN・キーワード検索 -->
+          <div class="lookup-box" style="margin-bottom:14px;">
+            <span class="lookup-label">ISBNコード（978...）やキーワードで一括検索</span>
+            <div class="lookup-row">
+              <input type="text" id="lookupInput" placeholder="例: 9784887596900 / 成瀬は天下を取りにいく">
+              <button type="button" class="btn-gold" id="lookupBtn">検索</button>
+            </div>
+            <div class="lookup-status" id="lookupStatus"></div>
+            <div class="lookup-results" id="lookupResults"></div>
+          </div>
+
+          <!-- 写真から自動読み取りパネル -->
+          <div class="scan-box">
+            <div class="scan-head">
+              <span class="scan-title">
+                <svg viewBox="0 0 24 24" style="width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2;"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+                本の写真を撮るだけで自動登録（表紙・バーコード）
+              </span>
+              <button type="button" class="scan-key-toggle" id="aiKeyToggleBtn">AI読み取り設定</button>
+            </div>
+
+            <div class="scan-actions">
+              <button type="button" class="scan-btn primary" id="startCameraBtn">
+                <svg viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+                <span>カメラで撮影する</span>
+              </button>
+              <button type="button" class="scan-btn" id="pickPhotoBtn">
+                <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                <span>写真を選ぶ</span>
+              </button>
+              <input type="file" id="scanPhotoInput" accept="image/*" capture="environment" style="display:none;">
+            </div>
+
+            <!-- ライブカメラプレビュー -->
+            <div class="camera-stage" id="cameraStage">
+              <div class="camera-video-wrap">
+                <video id="cameraVideo" autoplay playsinline muted></video>
+                <div class="camera-guide" title="本の表紙を枠に合わせて撮影"></div>
+              </div>
+              <div class="camera-controls">
+                <button type="button" class="btn-gold" id="capturePhotoBtn">📸 表紙を撮影して読み取る</button>
+                <button type="button" class="btn-ghost" id="stopCameraBtn" style="color:#f3efe8;border-color:rgba(255,255,255,0.28);">カメラを閉じる</button>
+              </div>
+            </div>
+
+            <!-- AI（Gemini）APIキー設定欄 -->
+            <div class="ai-key-panel" id="aiKeyPanel">
+              <div>
+                表紙の写真からタイトル・著者・ジャンル・あらすじを自動読み取りするには、無料の <strong>Gemini APIキー</strong> を1回だけ登録します（このPCのブラウザ内にのみ保存され、バックアップには含まれません）。
+                <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer" style="color:var(--accent);text-decoration:underline;margin-left:4px;">無料でキーを取得 ↗</a>
+              </div>
+              <div class="ai-key-row">
+                <input type="password" id="geminiKeyInput" placeholder="AIza... で始まるGemini APIキーを貼り付け">
+                <button type="button" class="btn-gold" id="saveGeminiKeyBtn" style="padding:7px 14px;font-size:12px;">保存</button>
+                <button type="button" class="btn-ghost" id="clearGeminiKeyBtn" style="padding:7px 10px;font-size:12px;">削除</button>
+              </div>
+            </div>
+
+            <div class="scan-status" id="scanStatus">表紙を撮る（または写真を選ぶ）と、表紙画像の登録と情報の自動読み取りを行います。裏表紙のバーコード（ISBN）写真にも対応しています。</div>
+          </div>
+        </div>
+      </details>
     </div>
   </div>
 
@@ -3521,7 +3775,14 @@
       formCoverData = src || "";
       const box = document.getElementById("coverPreviewMini");
       if (formCoverData) {
-        box.innerHTML = `<img src="${escapeHtml(formCoverData)}" alt="表紙プレビュー">`;
+        box.innerHTML = "";
+        const img = document.createElement("img");
+        img.src = formCoverData;
+        img.alt = "表紙プレビュー";
+        img.onerror = () => {
+          box.innerHTML = `<span style="font-size:10px;color:var(--danger);line-height:1.3;">読込不可<br>画像URL確認</span>`;
+        };
+        box.appendChild(img);
       } else {
         box.textContent = "未設定";
       }
@@ -3752,43 +4013,348 @@
       setScanStatus(`AI読み取りに失敗しました（${lastError}）。表紙画像はセット済みなので、タイトルを手動入力するかAPIキーを確認してください。`, "err");
     }
 
-    async function fillByIsbn(isbn) {
-      let found = null;
-      try {
-        const res = await fetch(`https://api.openbd.jp/v1/get?isbn=${isbn}`);
-        if (res.ok) {
-          const data = await res.json();
-          if (data && data[0] && data[0].summary) {
-            const s = data[0].summary;
-            const desc = data[0].onix?.CollateralDetail?.TextContent?.[0]?.Text || "";
-            found = {
-              title: s.title || "",
-              author: (s.author || "").replace(/,.*$/, "").trim(),
-              cover: s.cover || "",
-              desc: desc.slice(0, 60)
-            };
-          }
-        }
-      } catch (_) {}
+    // ========= マルチソース公式書籍・表紙検索エンジン =========
+    function normalizeSearchStr(s) {
+      return String(s || "")
+        .toLowerCase()
+        .replace(/[\s　・,、。．.!！?？:：;；\-‐‑–—―「」『』()（）\[\]【】]/g, "");
+    }
 
-      if (!found || !found.cover) {
-        try {
-          const res = await fetch(`https://www.googleapis.com/books/v1/volumes?q=isbn:${isbn}`);
-          if (res.ok) {
-            const data = await res.json();
-            const v = data.items?.[0]?.volumeInfo;
-            if (v) {
-              const thumb = (v.imageLinks?.thumbnail || v.imageLinks?.smallThumbnail || "").replace(/^http:/, "https:");
-              found = {
-                title: found?.title || v.title || "",
-                author: found?.author || (v.authors || []).join("・"),
-                cover: found?.cover || thumb,
-                desc: found?.desc || (v.description || "").slice(0, 65)
-              };
-            }
-          }
-        } catch (_) {}
+    function cleanHtmlDesc(raw) {
+      if (!raw) return "";
+      return String(raw)
+        .replace(/<br\s*\/?>/gi, " ")
+        .replace(/<[^>]+>/g, " ")
+        .replace(/&nbsp;/g, " ")
+        .replace(/&amp;/g, "&")
+        .replace(/&lt;/g, "<")
+        .replace(/&gt;/g, ">")
+        .replace(/&quot;/g, '"')
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+
+    function inferGenreFromBook(title, desc, genres = []) {
+      const text = `${title || ""} ${desc || ""} ${(genres || []).join(" ")}`;
+      if (/歴史|時代|戦国|幕末|江戸|武士|侍|武将|信長|家康|秀吉|大名/.test(text)) return "歴史・時代";
+      if (/ミステリー|ミステリ|推理|探偵|殺人|事件|ファンタジー|魔法|異世界|SF|ホラー/.test(text)) return "ミステリー・ファンタジー";
+      if (/料理|レシピ|グルメ|カフェ|喫茶|パン|珈琲|コーヒー|食|食堂|居酒屋|菓子|おでん/.test(text)) return "グルメ・カフェ・日常";
+      if (/自己啓発|ビジネス|マネジメント|習慣|仕事術|成功|経済|投資|マーケティング|教育|勉強|リーダー/.test(text)) return "自己啓発・教育・ビジネス";
+      if (/恋愛|恋|ロマンス|初恋|恋人|ラブストーリー/.test(text)) return "恋愛";
+      if (/エッセイ|ノンフィクション|紀行|随筆|教養|哲学|科学|歴史学|心理学/.test(text)) return "エッセイ・ノンフィクション・教養";
+      if (/青春|スポーツ|野球|サッカー|バスケ|部活|高校|中学|お仕事|就活|新人|競馬/.test(text)) return "青春・スポーツ・お仕事";
+      return "";
+    }
+
+    function checkImageLoads(url, timeoutMs = 3500) {
+      return new Promise((resolve) => {
+        if (!url) return resolve(false);
+        const img = new Image();
+        let done = false;
+        const finish = (ok) => {
+          if (done) return;
+          done = true;
+          resolve(ok);
+        };
+        const timer = setTimeout(() => finish(false), timeoutMs);
+        img.onload = () => {
+          clearTimeout(timer);
+          finish(img.naturalWidth > 20 && img.naturalHeight > 20);
+        };
+        img.onerror = () => {
+          clearTimeout(timer);
+          finish(false);
+        };
+        img.src = url;
+      });
+    }
+
+    async function searchAppleBooks(term, limit = 12) {
+      if (!term) return [];
+      try {
+        const res = await fetch(`https://itunes.apple.com/search?term=${encodeURIComponent(term)}&country=jp&media=ebook&limit=${limit}`);
+        if (!res.ok) return [];
+        const data = await res.json();
+        return (data.results || []).map(r => {
+          const cover = (r.artworkUrl100 || "").replace(/100x100bb/i, "600x600bb");
+          const desc = cleanHtmlDesc(r.description || "").slice(0, 75);
+          return {
+            title: r.trackName || "",
+            author: r.artistName || "",
+            cover,
+            desc,
+            publisher: "",
+            genres: r.genres || [],
+            url: r.trackViewUrl || "",
+            source: "Apple Books"
+          };
+        }).filter(x => x.title && x.cover);
+      } catch (_) {
+        return [];
       }
+    }
+
+    async function fetchOpenBdByIsbns(isbns) {
+      if (!isbns || !isbns.length) return [];
+      try {
+        const res = await fetch(`https://api.openbd.jp/v1/get?isbn=${isbns.slice(0, 10).join(",")}`);
+        if (!res.ok) return [];
+        const data = await res.json();
+        const items = [];
+        for (let i = 0; i < (data || []).length; i++) {
+          const entry = data[i];
+          if (!entry || !entry.summary) continue;
+          const s = entry.summary;
+          const isbn = (s.isbn || isbns[i] || "").replace(/-/g, "");
+          const rawDesc = entry.onix?.CollateralDetail?.TextContent?.[0]?.Text || "";
+          let cover = s.cover || "";
+          if (!cover && /^(978|979)\d{10}$/.test(isbn)) {
+            const hanmotoUrl = `https://www.hanmoto.com/bd/img/${isbn}.jpg`;
+            if (await checkImageLoads(hanmotoUrl, 2800)) cover = hanmotoUrl;
+          }
+          items.push({
+            title: s.title || "",
+            author: (s.author || "").replace(/,?\d{4}-.*$/, "").replace(/,/g, " ").trim(),
+            cover,
+            desc: cleanHtmlDesc(rawDesc).slice(0, 75),
+            publisher: s.publisher || "",
+            isbn,
+            genres: [],
+            url: "",
+            source: cover.includes("hanmoto") ? "版元ドットコム" : "openBD"
+          });
+        }
+        return items;
+      } catch (_) {
+        return [];
+      }
+    }
+
+    async function searchNdlAndOpenBd(title, author, isbn) {
+      const cleanIsbn = String(isbn || "").replace(/[-\s]/g, "");
+      if (/^(978|979)\d{10}$/.test(cleanIsbn) || /^\d{9}[\dX]$/i.test(cleanIsbn)) {
+        return await fetchOpenBdByIsbns([cleanIsbn]);
+      }
+      if (!title && !author) return [];
+      try {
+        const params = new URLSearchParams({ cnt: "8" });
+        if (title) params.set("title", title);
+        if (author) {
+          const shortAuthor = author.trim().split(/[\s　,、]/)[0];
+          if (shortAuthor) params.set("creator", shortAuthor);
+        }
+        const res = await fetch(`https://ndlsearch.ndl.go.jp/api/opensearch?${params.toString()}`);
+        if (!res.ok) return [];
+        const xml = await res.text();
+        const isbnSet = new Set();
+        const matches = xml.matchAll(/(?:dcndl:ISBN[^>]*>|urn:ISBN:)([0-9X-]{10,17})/gi);
+        for (const m of matches) {
+          const digits = m[1].replace(/-/g, "");
+          if (/^(978|979)\d{10}$/.test(digits)) isbnSet.add(digits);
+        }
+        if (isbnSet.size === 0) return [];
+        return await fetchOpenBdByIsbns(Array.from(isbnSet));
+      } catch (_) {
+        return [];
+      }
+    }
+
+    async function searchGoogleBooksFallback(query, isbn) {
+      try {
+        const qParam = isbn ? `isbn:${isbn}` : query;
+        if (!qParam) return [];
+        const res = await fetch(`https://www.googleapis.com/books/v1/volumes?q=${encodeURIComponent(qParam)}&maxResults=6&langRestrict=ja`);
+        if (!res.ok) return [];
+        const data = await res.json();
+        return (data.items || []).map(item => {
+          const v = item.volumeInfo || {};
+          const thumb = (v.imageLinks?.thumbnail || v.imageLinks?.smallThumbnail || "")
+            .replace(/^http:/, "https:")
+            .replace(/&edge=curl/g, "");
+          return {
+            title: v.title || "",
+            author: (v.authors || []).join("・"),
+            cover: thumb,
+            desc: cleanHtmlDesc(v.description || "").slice(0, 75),
+            publisher: v.publisher || "",
+            genres: v.categories || [],
+            url: v.infoLink || "",
+            source: "Google Books"
+          };
+        }).filter(x => x.title);
+      } catch (_) {
+        return [];
+      }
+    }
+
+    async function searchOfficialBooks({ title = "", author = "", isbn = "" }) {
+      const cleanTitle = title.trim();
+      const cleanAuthor = author.trim();
+      const cleanIsbn = isbn.replace(/[-\s]/g, "").trim();
+      const combinedQuery = [cleanTitle, cleanAuthor].filter(Boolean).join(" ");
+
+      const tasks = [
+        searchNdlAndOpenBd(cleanTitle, cleanAuthor, cleanIsbn),
+        searchGoogleBooksFallback(combinedQuery, cleanIsbn)
+      ];
+      if (combinedQuery) {
+        tasks.unshift(searchAppleBooks(combinedQuery, 12));
+      }
+
+      const settled = await Promise.all(tasks);
+      let rawList = settled.flat();
+
+      // ISBN検索でタイトルが分かったが表紙がない場合、そのタイトルでApple Booksからも公式表紙を補完
+      if (cleanIsbn && rawList.length > 0 && !rawList.some(r => r.cover)) {
+        const first = rawList[0];
+        const appleExtra = await searchAppleBooks(`${first.title} ${first.author}`.trim(), 6);
+        rawList = rawList.concat(appleExtra);
+      }
+
+      // タイトル＋著者でヒットが少なければタイトル単体でもApple Booksを追加検索
+      if (cleanTitle && cleanAuthor && rawList.filter(r => r.cover).length < 3) {
+        const titleOnly = await searchAppleBooks(cleanTitle, 8);
+        rawList = rawList.concat(titleOnly);
+      }
+
+      const nTitle = normalizeSearchStr(cleanTitle);
+      const nAuthor = normalizeSearchStr(cleanAuthor);
+
+      const scoreItem = (item) => {
+        let sc = 0;
+        const itTitle = normalizeSearchStr(item.title);
+        const itAuthor = normalizeSearchStr(item.author);
+        if (item.cover) sc += 50;
+        if (nTitle) {
+          if (itTitle === nTitle) sc += 45;
+          else if (itTitle.startsWith(nTitle)) sc += 34;
+          else if (itTitle.includes(nTitle)) sc += 25;
+          else if (nTitle.includes(itTitle) && itTitle.length >= 2) sc += 14;
+        }
+        if (nAuthor) {
+          if (itAuthor === nAuthor) sc += 32;
+          else if (itAuthor.includes(nAuthor) || nAuthor.includes(itAuthor)) sc += 22;
+        }
+        if (/無料お試し|試し読み|ダイジェスト|合本|分冊|連載版|コミック|マンガ/.test(item.title)) sc -= 18;
+        if (item.source === "Apple Books") sc += 6;
+        return sc;
+      };
+
+      const seen = new Set();
+      const deduped = [];
+      rawList
+        .map(item => ({ ...item, _score: scoreItem(item) }))
+        .sort((a, b) => b._score - a._score)
+        .forEach(item => {
+          const key = item.cover ? `img:${item.cover}` : `txt:${normalizeSearchStr(item.title)}:${normalizeSearchStr(item.author)}`;
+          if (seen.has(key)) return;
+          seen.add(key);
+          deduped.push(item);
+        });
+
+      return deduped.slice(0, 12);
+    }
+
+    function updateCoverExtLinks(title, author) {
+      const wrap = document.getElementById("coverExtLinks");
+      const q = [title, author].filter(Boolean).join(" ").trim();
+      if (!q) {
+        wrap.style.display = "none";
+        return;
+      }
+      wrap.style.display = "flex";
+      document.getElementById("extLinkGoogleImg").href = `https://www.google.com/search?tbm=isch&q=${encodeURIComponent(q + " 表紙 本")}`;
+      document.getElementById("extLinkKinokuniya").href = `https://www.kinokuniya.co.jp/disp/CSfDispListPage_001.jsp?qs=true&ptk=01&q=${encodeURIComponent(q)}`;
+      document.getElementById("extLinkAmazon").href = `https://www.amazon.co.jp/s?k=${encodeURIComponent(q)}&i=stripbooks`;
+    }
+
+    function setCoverFinderStatus(msg, type = "") {
+      const el = document.getElementById("coverFinderStatus");
+      el.textContent = msg;
+      el.className = "cover-finder-status" + (type ? " " + type : "");
+    }
+
+    async function findOfficialCovers() {
+      const titleInput = document.getElementById("fTitle");
+      const authorInput = document.getElementById("fAuthor");
+      const title = titleInput.value.trim();
+      const author = authorInput.value.trim();
+      const btn = document.getElementById("findOfficialCoverBtn");
+      const grid = document.getElementById("coverCandidatesGrid");
+
+      if (!title && !author) {
+        setCoverFinderStatus("先に上の「タイトル」または「著者名」を入力してから押してください。", "err");
+        titleInput.focus();
+        return;
+      }
+
+      updateCoverExtLinks(title, author);
+      btn.disabled = true;
+      btn.textContent = "🔍 公式表紙を検索中...";
+      setCoverFinderStatus(`「${[title, author].filter(Boolean).join(" / ")}」の公式表紙を検索しています...`, "loading");
+      grid.innerHTML = "";
+
+      try {
+        const results = await searchOfficialBooks({ title, author });
+        const withCovers = results.filter(r => r.cover);
+
+        if (withCovers.length === 0) {
+          setCoverFinderStatus("自動検索では公式表紙が見つかりませんでした。下の「紀伊國屋書店」「Google画像検索」から画像URLをコピーするか、画像を保存して貼り付け（Ctrl+Vも可）できます。", "err");
+          return;
+        }
+
+        setCoverFinderStatus(`${withCovers.length} 件の公式表紙が見つかりました！気に入った表紙をタップして設定してください。`, "ok");
+        grid.innerHTML = withCovers.map((r, idx) => `
+          <button type="button" class="cover-cand-card" data-idx="${idx}" title="${escapeHtml(r.title)} / ${escapeHtml(r.author)}">
+            <span class="cover-cand-badge">${escapeHtml(r.source)}</span>
+            <div class="cover-cand-img-wrap">
+              <img src="${escapeHtml(r.cover)}" alt="${escapeHtml(r.title)}" loading="lazy">
+            </div>
+            <div class="cover-cand-title">${escapeHtml(r.title)}</div>
+            <div class="cover-cand-author">${escapeHtml(r.author || r.publisher || "公式書影")}</div>
+          </button>
+        `).join("");
+
+        grid.querySelectorAll(".cover-cand-card").forEach(card => {
+          card.addEventListener("click", () => {
+            const pick = withCovers[Number(card.dataset.idx)];
+            grid.querySelectorAll(".cover-cand-card").forEach(c => {
+              c.classList.remove("selected");
+              const orig = withCovers[Number(c.dataset.idx)];
+              const b = c.querySelector(".cover-cand-badge");
+              if (b && orig) b.textContent = orig.source;
+            });
+            card.classList.add("selected");
+            const badge = card.querySelector(".cover-cand-badge");
+            if (badge) badge.textContent = "✓ 選択中";
+
+            document.getElementById("fCoverUrl").value = pick.cover;
+            updateCoverPreview(pick.cover);
+
+            if (!titleInput.value.trim() && pick.title) titleInput.value = pick.title;
+            if (!authorInput.value.trim() && pick.author) authorInput.value = pick.author;
+            if (!document.getElementById("fDesc").value.trim() && pick.desc) {
+              document.getElementById("fDesc").value = pick.desc;
+            }
+            if (!document.getElementById("editId").value) {
+              const guessed = inferGenreFromBook(pick.title, pick.desc, pick.genres);
+              if (guessed && GENRE_META[guessed]) {
+                document.getElementById("fGenre").value = guessed;
+              }
+            }
+            setCoverFinderStatus(`『${pick.title}』の公式表紙をセットしました！内容を確認して「書棚に保存する」を押してください。`, "ok");
+            showToast("公式の表紙画像をセットしました！");
+          });
+        });
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "🔍 タイトル・著者から公式表紙を探す";
+      }
+    }
+
+    async function fillByIsbn(isbn) {
+      const results = await searchOfficialBooks({ isbn });
+      const found = results.find(r => r.cover) || results[0];
 
       if (found && found.title) {
         document.getElementById("fTitle").value = found.title;
@@ -3798,11 +4364,14 @@
           document.getElementById("fCoverUrl").value = found.cover;
           updateCoverPreview(found.cover);
         }
+        const guessed = inferGenreFromBook(found.title, found.desc, found.genres);
+        if (guessed && GENRE_META[guessed]) document.getElementById("fGenre").value = guessed;
+        updateCoverExtLinks(found.title, found.author);
         setScanStatus(`ISBN（${isbn}）から『${found.title}』を自動入力しました！`, "ok");
         showToast("バーコードから本の情報を取得しました！");
       } else {
         document.getElementById("lookupInput").value = isbn;
-        setScanStatus(`ISBN（${isbn}）は読み取れましたが、データベースで見つかりませんでした。表紙を撮影してAI読み取りをお試しください。`, "err");
+        setScanStatus(`ISBN（${isbn}）は読み取れましたが、データベースで見つかりませんでした。タイトルを入力して「公式表紙を探す」をお試しください。`, "err");
       }
     }
 
@@ -3811,6 +4380,8 @@
       document.getElementById("lookupInput").value = "";
       document.getElementById("lookupStatus").textContent = "";
       document.getElementById("lookupResults").innerHTML = "";
+      document.getElementById("coverCandidatesGrid").innerHTML = "";
+      document.getElementById("scanDrawer").open = false;
       document.getElementById("geminiKeyInput").value = getGeminiKey();
       document.getElementById("aiKeyPanel").classList.remove("open");
       updateAiKeyBadge();
@@ -3833,6 +4404,8 @@
         updateStarUI();
         updateCoverPreview(book.cover || "");
         setFormStatus(book.status || "read");
+        updateCoverExtLinks(book.title || "", book.author || "");
+        setCoverFinderStatus("「タイトル・著者から公式表紙を探す」を押すと、ネット上の正式な表紙画像に差し替えできます。", "");
       } else {
         document.getElementById("formModalTitle").textContent = "新しい本を登録";
         document.getElementById("formSubmitBtn").textContent = "書棚に保存する";
@@ -3843,6 +4416,8 @@
         updateStarUI();
         updateCoverPreview("");
         setFormStatus(defaultStatus);
+        updateCoverExtLinks("", "");
+        setCoverFinderStatus("上の「タイトル」と「著者名」を入れてボタンを押すと、公式の表紙画像候補が一覧で表示されます（タップでそのまま設定）。", "");
       }
       document.getElementById("formModal").classList.add("open");
     }
@@ -3862,7 +4437,7 @@
           if (runAutoAnalyze) {
             analyzeImageElement(img);
           } else {
-            const compressed = resizeToDataUrl(img, 340, 0.84);
+            const compressed = resizeToDataUrl(img, 360, 0.86);
             document.getElementById("fCoverUrl").value = "";
             updateCoverPreview(compressed);
             showToast("表紙画像を読み込みました");
@@ -3873,59 +4448,22 @@
       reader.readAsDataURL(file);
     }
 
-    // 書籍自動検索（openBD for ISBN + Google Books API for title）
+    // ドロワー内のISBN・キーワード一括検索（Apple Books + 国立国会図書館/openBD + Google Books）
     async function lookupBook() {
       const q = document.getElementById("lookupInput").value.trim();
       const statusEl = document.getElementById("lookupStatus");
       const resultsEl = document.getElementById("lookupResults");
       if (!q) return;
 
-      statusEl.textContent = "書籍データベースを検索中...";
+      statusEl.textContent = "複数の書籍データベースを検索中...";
       resultsEl.innerHTML = "";
 
-      const results = [];
       const cleanIsbn = q.replace(/[-\s]/g, "");
-
-      if (/^(978|979)\d{10}$/.test(cleanIsbn) || /^\d{9}[\dX]$/i.test(cleanIsbn)) {
-        try {
-          const res = await fetch(`https://api.openbd.jp/v1/get?isbn=${cleanIsbn}`);
-          if (res.ok) {
-            const data = await res.json();
-            if (data && data[0] && data[0].summary) {
-              const s = data[0].summary;
-              const desc = data[0].onix?.CollateralDetail?.TextContent?.[0]?.Text || "";
-              results.push({
-                title: s.title || "",
-                author: (s.author || "").replace(/,.*$/, "").trim(),
-                cover: s.cover || "",
-                desc: desc.slice(0, 60),
-                publisher: s.publisher || ""
-              });
-            }
-          }
-        } catch (_) {}
-      }
-
-      try {
-        const res = await fetch(`https://www.googleapis.com/books/v1/volumes?q=${encodeURIComponent(q)}&maxResults=5&langRestrict=ja`);
-        if (res.ok) {
-          const data = await res.json();
-          (data.items || []).forEach(item => {
-            const v = item.volumeInfo || {};
-            const thumb = (v.imageLinks?.thumbnail || v.imageLinks?.smallThumbnail || "").replace(/^http:/, "https:");
-            results.push({
-              title: v.title || "",
-              author: (v.authors || []).join("・"),
-              cover: thumb,
-              desc: (v.description || "").slice(0, 65),
-              publisher: v.publisher || ""
-            });
-          });
-        }
-      } catch (_) {}
+      const isIsbn = /^(978|979)\d{10}$/.test(cleanIsbn) || /^\d{9}[\dX]$/i.test(cleanIsbn);
+      const results = await searchOfficialBooks(isIsbn ? { isbn: cleanIsbn } : { title: q });
 
       if (results.length === 0) {
-        statusEl.textContent = "候補が見つかりませんでした（アクセス集中や未登録の可能性があります）。表紙の撮影や直接入力で登録できます。";
+        statusEl.textContent = "候補が見つかりませんでした。上の「タイトル」「著者名」を分けて入力して検索をお試しください。";
         return;
       }
 
@@ -3935,7 +4473,7 @@
           ${r.cover ? `<img class="lookup-thumb" src="${escapeHtml(r.cover)}" alt="">` : `<div class="lookup-thumb"></div>`}
           <div class="lookup-meta">
             <div class="lookup-meta-title">${escapeHtml(r.title)}</div>
-            <div class="lookup-meta-sub">${escapeHtml(r.author || "著者不明")}${r.publisher ? ` / ${escapeHtml(r.publisher)}` : ""}</div>
+            <div class="lookup-meta-sub">${escapeHtml(r.author || "著者不明")}${r.publisher ? ` / ${escapeHtml(r.publisher)}` : ""} · ${escapeHtml(r.source)}</div>
           </div>
         </button>
       `).join("");
@@ -3950,7 +4488,11 @@
             document.getElementById("fCoverUrl").value = pick.cover;
             updateCoverPreview(pick.cover);
           }
-          statusEl.textContent = "フォームに反映しました！必要に応じてジャンルやステータスを選んで保存してください。";
+          const guessed = inferGenreFromBook(pick.title, pick.desc, pick.genres);
+          if (guessed && GENRE_META[guessed]) document.getElementById("fGenre").value = guessed;
+          updateCoverExtLinks(pick.title, pick.author);
+          statusEl.textContent = "フォームに反映しました！上の内容を確認して「書棚に保存する」を押してください。";
+          showToast(`『${pick.title}』を反映しました`);
         });
       });
     }
@@ -4156,9 +4698,38 @@
       }
     });
 
+    document.getElementById("findOfficialCoverBtn").addEventListener("click", findOfficialCovers);
+
+    ["fTitle", "fAuthor"].forEach(id => {
+      document.getElementById(id).addEventListener("input", () => {
+        updateCoverExtLinks(
+          document.getElementById("fTitle").value.trim(),
+          document.getElementById("fAuthor").value.trim()
+        );
+      });
+    });
+
+    // モーダル表示中のクリップボード画像ペースト（Ctrl+V）対応
+    document.addEventListener("paste", (e) => {
+      if (!document.getElementById("formModal").classList.contains("open")) return;
+      const items = e.clipboardData?.items;
+      if (!items) return;
+      for (const item of items) {
+        if (item.type && item.type.startsWith("image/")) {
+          const file = item.getAsFile();
+          if (file) {
+            e.preventDefault();
+            handleImageFile(file, false);
+            setCoverFinderStatus("クリップボードから表紙画像を貼り付けました！", "ok");
+            return;
+          }
+        }
+      }
+    });
+
     document.getElementById("fCoverUrl").addEventListener("input", (e) => {
       const val = e.target.value.trim();
-      if (val) updateCoverPreview(val);
+      updateCoverPreview(val);
     });
     document.getElementById("clearCoverBtn").addEventListener("click", () => {
       document.getElementById("fCoverUrl").value = "";
